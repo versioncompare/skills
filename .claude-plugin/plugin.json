@@ -1,8 +1,8 @@
 {
   "name": "version-compare",
   "displayName": "Version Compare",
-  "version": "1.1.3",
-  "description": "Review website version results and manage sites and goals in your Version Compare account.",
+  "version": "1.1.4",
+  "description": "Review website split tests and manage sites and conversion goals in your Version Compare account.",
   "author": { "name": "DoNoHarm GmbH", "url": "https://donoharm.world" },
   "icon": "./icon.svg",
   "documentationUrl": "https://version.compare/docs/agents",

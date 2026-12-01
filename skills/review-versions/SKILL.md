@@ -1,6 +1,9 @@
 ---
 name: review-versions
-description: Compare Version Compare results, assess whether to retire an alternative, or schedule a read-only review.
+description: >-
+  Review a split test in Version Compare. Compare conversion rates or check
+  which headline received credit for more sign-ups. Assess whether the evidence
+  supports retiring a version, or schedule a private, read-only review.
 ---
 
 1. Get permission to read the account. Reuse the MCP connection or follow [Connect](https://version.compare/docs/agent/connect.txt). If the site is unclear, use `list_sites`. Ask the owner if more than one matches.
