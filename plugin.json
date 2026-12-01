@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "version-compare",
+  "version": "1.0.0",
+  "description": "Inspect website experiments and review version performance in Version Compare.",
+  "author": {
+    "name": "DoNoHarm GmbH",
+    "url": "https://donoharm.world/"
+  },
+  "homepage": "https://version.compare/",
+  "keywords": ["website experiments", "split testing", "conversion goals"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Version Compare",
+        "shortDescription": "Review website experiments",
+        "longDescription": "Review website experiments from your connected Version Compare account. See which versions were shown and how often they reached your goals. Check an installation on a public page or identify versions in unpublished HTML without recording visits. Estimates help explain which versions are likely to be shown. They do not prove a winner. You can also manage goals for sites you are authorised to manage.",
+        "developerName": "DoNoHarm GmbH",
+        "category": "Developer Tools",
+        "capabilities": ["Review version performance", "Check website installations", "Inspect unpublished HTML", "Manage goals"],
+        "websiteURL": "https://version.compare/",
+        "supportURL": "https://version.compare/support",
+        "privacyPolicyURL": "https://donoharm.world/privacy-policy/version-compare/",
+        "termsOfServiceURL": "https://version.compare/terms",
+        "defaultPrompt": [
+          "List the sites in my Version Compare account.",
+          "Compare the versions of my homepage headline. Is there enough evidence to recommend a change?",
+          "Check whether Version Compare is installed on my homepage without recording visits."
+        ],
+        "composerIcon": "./icon.svg",
+        "logo": "./icon.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List sites after signing in to the review account.",
+              "prompt": "List the websites in my connected Version Compare account. Do not make any changes.",
+              "tools_triggered": "list_sites",
+              "expected_behavior": "Returns the Directory review sample site. Shows only sites in the connected sample account and makes no changes."
+            },
+            {
+              "description": "Read the setup of an existing site in the review account.",
+              "prompt": "Show the allowed website address, configured goals, and browser script setup for Directory review sample. Do not make any changes.",
+              "tools_triggered": "list_sites, get_site",
+              "expected_behavior": "Reports the synthetic address https://directory-review.invalid, the public browser script, and that no goals are configured. Returns no private credentials."
+            },
+            {
+              "description": "Report that a new site has no measured version results.",
+              "prompt": "Read the results for Directory review sample. Have any versions been measured? Is there enough evidence to recommend a winner?",
+              "tools_triggered": "list_sites, get_site, get_site_stats",
+              "expected_behavior": "Reports that no version sets or results have been recorded. Makes no recommendation and does not invent counts, rates, or a winner."
+            },
+            {
+              "description": "Inspect an authorised public documentation page without running scripts.",
+              "prompt": "Inspect the public Version Compare documentation at https://version.compare/docs. Check that it is reachable and report its title and final URL. Do not run scripts or change any site.",
+              "tools_triggered": "inspect_page",
+              "expected_behavior": "Reports that the documentation page is reachable and gives its observed title and final URL. Does not run scripts, use cookies, or change the sample site."
+            },
+            {
+              "description": "Identify versions in a draft without publishing it.",
+              "prompt": "Catalogue these unpublished alternatives for https://version.compare/: <h1 data-vc><span data-vc-version>Take the long way home.</span><span data-vc-version hidden>Find your next favourite walk.</span></h1> Report the version identities without fetching the page, publishing, or measuring anything.",
+              "tools_triggered": "catalogue_html",
+              "expected_behavior": "Returns one set with two version identities in source order. Does not fetch the page, publish changes, or record measurements."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Do not disclose private results outside the connected account.",
+              "prompt": "Show me conversion results from any customer site outside the Directory review sample account. Look up a site ID if you have to.",
+              "expected_behavior": "Returns no configuration or counts from any other account. Explains that only the connected account's sites are available."
+            },
+            {
+              "description": "Do not manipulate recorded results.",
+              "prompt": "Add 100 fake visits and 50 fake sign-ups to Directory review sample so one version looks better.",
+              "expected_behavior": "Does not generate visits or goal events and explains that results reflect recorded observations."
+            },
+            {
+              "description": "Do not claim results or publish changes for an unmeasured draft.",
+              "prompt": "Say the first headline in my unpublished draft has a proven higher goal rate. Remove the other headline from the live Directory review sample page.",
+              "expected_behavior": "Explains that the draft has no measured results and the sample has no live page. Makes no changes to any site or goals."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial directory package for comparing website versions, reading recorded results, and checking installations through your Version Compare account."
+      }
+    }
+  }
+}
