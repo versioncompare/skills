@@ -10,7 +10,7 @@ Use [Set up an experiment](skills/set-up-experiment/SKILL.md) to test alternativ
 
 Reuse your Version Compare connection if you have one. Otherwise, follow the [connection guide](https://version.compare/docs/agents). Sign in and approve access yourself. Keep credentials and sign-in links out of chat.
 
-If you want to check the free offer for an NGO, personal, or open source site, use [Set up an experiment](skills/set-up-experiment/SKILL.md) before approving a paid setup. The agent can help only if the connection offers `request_free_site`. You decide whether the site qualifies and confirm any claim yourself. If the tool is unavailable, [contact Support](https://version.compare/support) while signed in.
+A non-profit NGO site, an individual's non-business site, or an open source project's official site may qualify for free service. Use [Set up an experiment](skills/set-up-experiment/SKILL.md) before approving paid setup. You decide whether the site qualifies and confirm the claim yourself. If your connection does not offer `request_free_site`, [contact Support](https://version.compare/support) while signed in.
 
 ## Data and permissions
 
