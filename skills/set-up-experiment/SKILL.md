@@ -8,9 +8,13 @@ description: >-
   Guide owners who ask whether their site qualifies for ongoing free service.
 ---
 
-1. Before paid setup, mention the free offer if the owner asks or the site serves a non-profit NGO, is an individual's non-business site, or is an open source project's official site. Do not decide eligibility or ask every owner to choose a category.
-2. Get permission to read the account or inspect a live page. Reuse the MCP connection or follow [Connect](https://version.compare/docs/agent/connect.txt). The owner signs in and approves access. If they want to check the free offer, connect without adding a site.
-3. If the owner wants to check the free offer, follow [Free sites](https://version.compare/docs/agent/free-sites.txt) only if the connection offers `request_free_site`. If it does not, direct the owner to [Support](https://version.compare/support) while signed in and stop without creating a site. Never decide eligibility, apply, or submit for the owner.
+1. Any ordinary unpaid site can run one version set at a time without making a claim. A trial or paid plan can run all sets. Eligible NGO and personal sites, and official websites of open source projects, can also claim full access for free. Do not decide eligibility for the owner.
+2. Get permission to read the account or inspect a live page. Reuse the MCP connection or follow [Connect](https://version.compare/docs/agent/connect.txt). The owner signs in and approves access. If they want to check a claim, connect without adding a site.
+3. Use `get_free_site_status` to check a qualifying site's claim or get the owner's confirmation link. Follow [Free sites](https://version.compare/docs/agent/free-sites.txt). If the tool is unavailable, direct the owner to [Support](https://version.compare/support) while signed in. Never choose a category or confirm on the owner's behalf.
 4. Follow [Setup](https://version.compare/docs/agent/setup.txt). Match the final page origin to an existing site before creating one. Agree the page, versions, and goal before editing.
 5. For client-side A/B testing with the [hosted script](https://version.compare/docs/agent/browser.txt), put `data-vc-test` on the script throughout the journey before the first save. For [plain HTML or static hosting](https://version.compare/docs/agent/plain-html.txt), check the built pages. For server-side A/B testing with the [server proxy](https://version.compare/docs/agent/proxy.txt), use development mode instead.
 6. [Verify](https://version.compare/docs/agent/verify.txt) each version's path to the goal without recording traffic. Get approval before saving or publishing an unmeasured test on a live site. Get separate approval before starting measurement.
+
+If `catalogue_html` omits a set, fix the marker it identifies before launch. To change a goal, use the same `scope` object that `get_site` returns. Check the updated site in the tool's response.
+
+If the owner asks to delete a site, confirm which site they mean. Use `get_site_deletion_link` and give them the returned URL. The owner must review and confirm deletion in their browser. Opening the link does not delete anything.

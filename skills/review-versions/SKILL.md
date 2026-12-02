@@ -11,4 +11,6 @@ description: >-
 3. Compare active and archived versions in the same set with comparable goals. Report lifetime views, successes, and goal rates. Views count observations, not people. A null rate means no views. The chance-to-show estimate is not measured lift or proof of a winner.
 4. Results combine successes from all goals that counted for the set. Call them sign-ups only if completed sign-up was the sole goal throughout the comparison. If the goal changed or the evidence is weak, say what the results cannot tell you. A review does not change settings or markup.
 
+An ordinary unpaid site runs one set at a time. When its model refreshes, the selected set can change. Other sets show the author's default and record no views or goals. Do not interpret that gap as a loss.
+
 For a [private recurring review](https://version.compare/docs/agent/review.txt), agree the scope, schedule, and delivery with the owner. Keep the task read-only. If access ends, stop and notify the owner.
