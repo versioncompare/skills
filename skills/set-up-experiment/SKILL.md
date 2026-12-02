@@ -15,6 +15,8 @@ description: >-
 5. For client-side A/B testing with the [hosted script](https://version.compare/docs/agent/browser.txt), put `data-vc-test` on the script throughout the journey before the first save. For [plain HTML or static hosting](https://version.compare/docs/agent/plain-html.txt), check the built pages. For server-side A/B testing with the [server proxy](https://version.compare/docs/agent/proxy.txt), use development mode instead.
 6. [Verify](https://version.compare/docs/agent/verify.txt) each version's path to the goal without recording traffic. Get approval before saving or publishing an unmeasured test on a live site. Get separate approval before starting measurement.
 
+In a supported site editor, look for the **Version Compare** panel on a page with a version set. Use **Show versions** to turn the preview controls on or off. Pages without a set have no panel.
+
 If `catalogue_html` omits a set, fix the marker it identifies before launch. To change a goal, use the same `scope` object that `get_site` returns. Check the updated site in the tool's response.
 
 If the owner asks to delete a site, confirm which site they mean. Use `get_site_deletion_link` and give them the returned URL. The owner must review and confirm deletion in their browser. Opening the link does not delete anything.
