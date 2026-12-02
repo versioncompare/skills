@@ -2,8 +2,7 @@
   "mcpServers": {
     "version_compare": {
       "type": "http",
-      "url": "https://version.compare/mcp",
-      "oauth": { "clientId": "https://claude.ai/oauth/claude-code-client-metadata" }
+      "url": "https://version.compare/mcp"
     }
   }
 }
