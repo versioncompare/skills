@@ -1,7 +1,7 @@
 {
   "name": "version-compare",
   "displayName": "Version Compare",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "description": "Review website split tests and manage sites and conversion goals in your Version Compare account.",
   "author": { "name": "DoNoHarm GmbH", "url": "https://donoharm.world" },
   "icon": "./icon.svg",
