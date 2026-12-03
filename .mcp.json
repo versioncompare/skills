@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "version_compare": {
+    "version-compare": {
       "type": "http",
       "url": "https://version.compare/mcp"
     }
