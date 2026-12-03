@@ -8,7 +8,7 @@ description: >-
   Guide owners who ask whether their site qualifies for ongoing free service.
 ---
 
-1. Any ordinary unpaid site can run one version set at a time without making a claim. A trial or paid plan can run all sets. Eligible NGO and personal sites, and official websites of open source projects, can also claim full access for free. Do not decide eligibility for the owner.
+1. Each ordinary unpaid site, including a commercial site, can run one version set at a time for free. No card or claim is needed. A site with paid capacity, an account-wide grant, or an active qualifying claim can run all its sets. Eligible NGO and personal sites, and official websites of open source projects, can claim full access for their site. Do not decide eligibility for the owner.
 2. Get permission to read the account or inspect a live page. Reuse the MCP connection or follow [Connect](https://version.compare/docs/agent/connect.txt). The owner signs in and approves access. If they want to check a claim, connect without adding a site.
 3. Use `get_free_site_status` to check a qualifying site's claim or get the owner's confirmation link. Follow [Free sites](https://version.compare/docs/agent/free-sites.txt). If the tool is unavailable, direct the owner to [Support](https://version.compare/support) while signed in. Never choose a category or confirm on the owner's behalf.
 4. Follow [Setup](https://version.compare/docs/agent/setup.txt). Match the final page origin to an existing site before creating one. Agree the page, versions, and goal before editing.
