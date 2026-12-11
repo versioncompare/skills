@@ -24,7 +24,7 @@ If you use a CMS, open only its guide: [Squarespace](squarespace.md), [WordPress
 
 Use `get_site` to check allowed origins and existing goals. Install the site's script once on every page that displays a version, contains a goal control, or serves as a goal destination. Use the shared head where possible. In a single-page app, load the script once in the shell and check direct loads and client-side routes.
 
-Never put a private `key_` integration key in the tag. Add `referrerpolicy="no-referrer"` to an existing installation without changing the site's wider referrer policy. For Content Security Policy, allow only the required script, connection, and preview permissions. See [Browser script setup](https://version.compare/docs/script#hosted-setup) for preview script paths, nonces, and Trusted Types.
+Never put a private `key_` or `vca_` token in the tag. Add `referrerpolicy="no-referrer"` to an existing installation without changing the site's wider referrer policy. For Content Security Policy, allow only the required script, connection, and preview permissions. See [Browser script setup](https://version.compare/docs/script#hosted-setup) for preview script paths, nonces, and Trusted Types.
 
 Allow the relevant origins on the same site. Link directly to the allowed application origin rather than a same-origin path that redirects there. For redirect-only destinations, cross-device sign-in, and other gaps, follow [Allowed websites](https://version.compare/docs/allowed-websites) and [Goals](goals.md).
 

@@ -17,6 +17,6 @@ Archiving preserves history. It does not stop serving or measuring a version, an
 
 Suggest a monthly review. Create a private recurring task only if the client supports it and the owner approves its cadence, scope, and delivery. Keep its instructions read-only because the connection can access the whole account. The task must never edit the site, remove versions, or create or replace credentials.
 
-Reuse an OAuth connection that the client can renew. If it renews only when the task runs, a monthly schedule leaves room for one missed review. New access needs separate owner approval.
+Reuse an OAuth connection that the client can renew. If it renews only when the task runs, a monthly schedule leaves room for one missed review. If the client needs a manual token, direct the owner to **Account** > **Access** > [**Agents**](https://version.compare/app/agents). Recommend a named token that lasts until revoked. New access needs separate owner approval. Load the token from the client's private environment or secret store. Keep it out of the task prompt and results.
 
 Have the task use the same evidence and retirement criteria as a one-off review. It reports what it found, what still needs data, and any specific edits for separate approval. If access expires, is revoked, or is refused, stop and tell the owner. If scheduling or private access is unavailable, offer a manual reminder or checklist.
