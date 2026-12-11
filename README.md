@@ -8,13 +8,13 @@ Use [Set up an experiment](skills/set-up-experiment/SKILL.md) to test alternativ
 - In Codex, select either skill from the skill picker.
 - Without a plugin, copy the skill folders from `skills/` into `.claude/skills/` for Claude Code or `.agents/skills/` for Codex in your project.
 
-Reuse your Version Compare connection if you have one. Otherwise, follow the [connection guide](https://version.compare/docs/agents). Sign in and approve access yourself. Manage connections under **Account** > **Access** > [**Agents**](https://version.compare/app/agents). Keep credentials and sign-in links out of chat.
+Reuse your Version Compare connection if you have one. Otherwise, connect through OAuth as described above. Other clients can use the [connection guide](https://version.compare/docs/agents). Sign in and approve access yourself. Manage connections under **Account** > **Access** > [**Agents**](https://version.compare/app/agents). Keep credentials and sign-in links out of chat.
 
 Any ordinary unpaid website can test one version set at a time. A non-profit NGO site, an individual's non-business site, or an open source project's official website may qualify to run all its sets for free. To check a claim, ask your agent to use `get_free_site_status`. Only you can confirm eligibility. If the tool is unavailable, [contact Support](https://version.compare/support) while signed in.
 
 ## Data and permissions
 
-The skills run no local scripts. Your client sends tool inputs to `https://version.compare/mcp` and receives account data and results. Inputs can include page addresses, goal settings, and markup. Version Compare can fetch public pages that you ask it to inspect.
+All instructions the skills use are bundled in this plugin. The skills don't fetch instructions at runtime. The skills run no local scripts. Your client sends tool inputs to `https://version.compare/mcp` and receives account data and results. Inputs can include page addresses, goal settings, and markup. Version Compare can fetch public pages that you ask it to inspect.
 
 The connection can read results and change site and goal settings across your account. Reviews are read-only. Approve setup changes before the agent makes them. Approve launch separately.
 
