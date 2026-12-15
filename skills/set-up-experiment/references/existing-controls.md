@@ -2,11 +2,7 @@
 
 This guide addresses the site owner. Where it says "ask your agent", do that step yourself within the owner's approval.
 
-Ask your agent:
-
-> Use my site's existing Delivery details button as a goal. Help me compare its wording without replacing the button or taking it out of the CMS. Show me the draft and check it in an unmeasured preview before anything goes live.
-
-You can measure an existing button or link without rebuilding it. You can also compare its wording in the same element. Use the same approach for a navigation link, header button, or other shared control.
+Identify the button or link the owner wants to keep. For example, you can count clicks on a Delivery details button and compare two labels without replacing the button. Show the owner the draft in an unmeasured preview.
 
 CMS guides: [Squarespace](squarespace.md), [WordPress](wordpress.md), [Webflow](webflow.md), [Shopify](shopify.md), and [Drupal](drupal.md).
 
@@ -24,7 +20,7 @@ Keep the one integration already installed for the visitor's journey. Do not add
 
 If the CMS or template can add attributes, put `data-vc-goal="show-details"` on the actual button or link. The event name must match the configured target exactly. A CSS selector locates the element; it is not the goal target. Leave the control's link, form action, focus, and handlers in place.
 
-If you cannot add the attribute at source, add it after the control renders. In this example, `#delivery-panel` is the stable region and `.delivery-details` identifies one control inside it. Use hooks you can verify in the rendered page, not generated classes, visible text, or the control's position in a list. Check that the selector matches only the intended control, including in mobile layouts.
+If you cannot add the goal attribute at source, add it after the control renders. This adapter may mark a goal. It must not load the hosted embed or add versions. In this example, `#delivery-panel` is the stable region and `.delivery-details` identifies a control inside it. Use hooks you can verify in the rendered page, not generated classes, visible text, or list positions. Check the selector in desktop and mobile layouts.
 
 ```javascript
 (() => {
@@ -56,44 +52,17 @@ If the control is inside a cross-origin iframe, the parent page cannot mark or o
 
 Keep one button or heading, with the same button behaviour or heading level. If you can edit the template, put `data-vc` and a stable, unique `data-vc-id` on that element. Put `data-vc-version` on each wording's direct child `span`. Leave the CMS text visible as the fallback and put `hidden` on the alternative. Keep sets outside one another.
 
-Put versions of initially visible copy, such as a hero headline, in the initial HTML. A footer script that wraps the headline later can expose the original before the alternatives exist. Even with source markup, browser selection can briefly show the fallback.
+Put the version elements for all server-rendered content in the original response, including below-the-fold content. If the CMS cannot emit the spans, ask the owner whether to change the template or choose a different test. Do not wrap the original text after render. If a widget exists only in the client, add its versions to the widget's normal first render.
 
-If the template cannot emit the spans, use this approach for content that renders later, such as a button in a delivery panel. Run it after that content renders. The example moves the original CMS text into the fallback span and keeps the original button in place. To compare a plain heading instead, use its own scoped selector and set ID.
-
-```javascript
-(() => {
-  const control = document.querySelector('#delivery-panel button.delivery-details');
-  if (!control || control.closest('[data-vc]') || control.hasAttribute('data-vc-id')) return;
-  const named = control.closest('button, a[href], h1, h2, h3, h4, h5, h6');
-  if (named?.matches('[aria-label], [aria-labelledby]')) return;
-
-  const text = control.firstChild;
-  if (control.childNodes.length !== 1 || text.nodeType !== Node.TEXT_NODE ||
-      !text.data.trim()) return;
-
-  const fallback = document.createElement('span');
-  fallback.setAttribute('data-vc-version', '');
-  const alternative = document.createElement('span');
-  alternative.setAttribute('data-vc-version', '');
-  alternative.textContent = 'Check delivery options';
-  alternative.hidden = true;
-
-  control.append(fallback, alternative);
-  fallback.append(text);
-  control.setAttribute('data-vc-id', 'delivery-details-button');
-  control.setAttribute('data-vc', '');
-})();
-```
-
-The browser discovers valid sets added after load. The guard leaves an existing set, rich content, and controls with explicit accessible names alone. Do not strip out icons or formatting, change an `aria-label` to force a match, or clone a CMS block. Use a template that can keep the visible wording and accessible name in sync for those controls. Give this slot its own set ID and reuse that ID if the CMS replaces the element. Do not use this patch if the CMS keeps rewriting the element's children.
+For a control with icons or formatted text, use its existing label container or edit the renderer. Keep the visible wording and accessible name in sync. Do not strip formatting or clone the control.
 
 ## Check the change
 
 Use a recognised [CMS preview](https://version.compare/docs/script#check-setup) or [proxy development mode](https://version.compare/docs/proxy/local-development). To check a new test with the hosted script, follow [hosted test mode](https://version.compare/docs/script#test-mode) before the first save. Put `data-vc-test` on the existing hosted script on every page of the test journey. It keeps selection active on ordinary pages without recording views or goals. Automatic CMS previews still apply. Forms, payments, and navigation can still run, so use test destinations and test services.
 
-1. Inspect the rendered DOM. Check that the intended button or link alone carries the exact marker. For wording, check for one original element and one visible wording, with both marked spans as direct children. Check that CSS does not override `hidden`.
+1. For server-rendered wording, inspect the raw document response and check that the marked spans are direct children in the original HTML. In the rendered DOM, confirm one original control, one visible wording, and the exact goal marker on the intended control only. Check that CSS does not override `hidden`.
 2. In a CMS preview, use **Show versions** to try each wording. Check the accessible name, layout, and styling at narrow and wide widths. Tab to the control, then activate a link with Enter or a button with Enter and Space. Check that focus and the original action still work. In the console, check `Version Compare preview: not recorded` for the expected interaction. Try an unmarked neighbouring control and confirm that it does not log the interaction.
-3. Trigger the CMS rerender. Check that a replacement control gets the same marker. Run the wording code again and check that it does not add more spans. If the CMS replaces the element, check that the new one still has one set with the same ID.
-4. Disable the custom patch and reload. Check that the original CMS wording and action remain. Also check with JavaScript off: server-rendered wording must still have its fallback. A control that the CMS itself creates with JavaScript can still depend on that JavaScript. To roll back, remove your patch or template changes, then reload. Ask before changing any shared goal.
+3. Trigger the CMS rerender. Check that a replacement control keeps its goal marker. If it has versions, check that it keeps one set with the same ID.
+4. Reload with JavaScript off and confirm the server-rendered fallback. A client-only control can still depend on JavaScript. To roll back, remove the goal adapter or your template changes, then reload. Ask before changing any shared goal.
 
 `inspect_installation` and `catalogue_html` do not run JavaScript. They can check source evidence, but they cannot confirm a late marker, keyboard behaviour, or goal credit. Report what you saw in the browser separately from measured results. Publish or start measuring only with the owner's approval.

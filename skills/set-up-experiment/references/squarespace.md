@@ -2,11 +2,9 @@
 
 This guide addresses the site owner. Where it says "ask your agent", do that step yourself within the owner's approval.
 
-Keep your Squarespace Text and Button blocks in [Fluid Engine](https://support.squarespace.com/hc/en-us/articles/6421525446541-Edit-your-site-with-Fluid-Engine). Version Compare can mark the existing button, or compare its label, without replacing the block with a Code Block. Squarespace still controls the block's position, style, destination, and editing fields.
+Keep your Squarespace Text and Button blocks in [Fluid Engine](https://support.squarespace.com/hc/en-us/articles/6421525446541-Edit-your-site-with-Fluid-Engine). You can mark an existing button as a goal without replacing its block. Testing its wording requires access to the HTML Squarespace sends.
 
-Tell your agent which page, control, and outcome you want to measure. For example:
-
-> Keep the Book a call button on my Contact page and the one in my mobile menu. Check whether our existing confirmation goal covers these journeys. If we need to count clicks, inspect the rendered controls on desktop and mobile. Show me the proposed changes, test plan, and rollback before saving anything.
+Identify the buttons and the outcome the owner wants to measure. For example, check whether the booking confirmation goal covers both **Book a call** buttons on the Contact page and mobile menu. Show the owner the proposed changes, test plan, and rollback before saving.
 
 Your agent asks before inspecting live pages or account data, changing a goal or Code Injection, or making the change live. The Squarespace owner or administrator can apply the change if the agent has no editor access.
 
@@ -38,23 +36,21 @@ If you control the rendered HTML, set the attribute there. If Squarespace genera
 
 Before changing a field, keep a copy of its current contents for rollback.
 
-1. In **Code Injection → Header**, keep one [Version Compare browser script](https://version.compare/docs/script) for the visitor journey. The **Header** field writes to `<head>`, not the visible navigation. Reuse an existing installation. No private key belongs here.
+1. For hosted mode, put one [external deferred script tag](browser.md) in **Code Injection → Header**, with `referrerpolicy="no-referrer"`. This field writes to the original response `<head>`. Reuse the existing tag if present. Do not put a private key here. If Header is unavailable on a journey page, discuss a different setup. Do not use Footer or a tag manager for the embed. Do not add the hosted tag to proxy pages.
 2. Before the first Code Injection save, add the presence-only `data-vc-test` attribute to that script tag on every page in the test journey. On ordinary pages, [test mode](https://version.compare/docs/script#test-mode) selects versions normally without recording views or goals. The Squarespace editor still opens its unmeasured preview automatically where scripts can run. If the site already measures traffic, agree which pages to put in test mode before switching them.
-3. For shared controls, put the adapter inside `<script>` tags in **Code Injection → Footer**. Squarespace inserts it before the closing `</body>` tag on site pages. For a one-page change, use **Pages → page settings (gear icon) → Advanced → Page Header Code Injection** where available. This field writes to `<head>`, so run the adapter after the DOM is ready. Keep visible content in the native blocks. If the page field is unavailable but site injection works, keep one adapter in **Footer** and restrict it to the intended page path.
+3. For shared controls, put only the goal adapter inside `<script>` tags in **Code Injection → Footer**. Squarespace inserts it before the closing `</body>` tag on site pages. For a one-page change, use **Pages → page settings (gear icon) → Advanced → Page Header Code Injection** where available. This field writes to `<head>`, so run the adapter after the DOM is ready. If only site-wide injection is available, restrict the Footer adapter to the intended path. Do not use the adapter to add versions.
 
 ## Compare native wording
 
 Leave the fallback wording in the Text or Button block. If you control the initial HTML, use [direct child version spans](https://version.compare/docs/versions#mark-your-versions) in the existing heading or label. Keep the original heading level and the native link or button. Put `data-vc` and a stable `data-vc-id` on the heading or label container. Give each direct child span `data-vc-version`. Leave the fallback visible and add `hidden` to the alternatives.
 
-If Squarespace locks the markup, use the [guarded wording adapter](existing-controls.md) for below-the-fold or later-rendered content. Point it at a single text-only heading such as `#block-yui_3_17_2_1_1712345678901_67890 h2`, a text-only button, or its verified text-only label element. Give the set a stable ID such as `contact-heading` and supply the alternate wording in the adapter. The example uses the text from Squarespace as the fallback. If the label contains icons, formatted text, or other elements and has no separate text-only label, leave it alone. Do not overwrite or clone the whole control. If you also count clicks, the goal stays on the actual anchor or button.
-
-Version Compare discovers valid version markup added after render. For a heading or button visible on load, put versions in the initial HTML. If you cannot do that, choose a later element. Adding versions in the footer cannot prevent visitors from briefly seeing the fallback.
+If Squarespace locks the markup, do not add versions with Code Injection, even below the fold. Explain the trade-off and ask the owner to choose: keep the native block and test another part of the page, or approve a source markup change that may affect editing in Fluid Engine. If you also count clicks, keep the goal marker on the actual anchor or button.
 
 ## Check without recording traffic
 
-1. In the approved preview or test-mode page, inspect the actual heading, anchor, or button. Check the match counts again after navigation or a menu reopen. Confirm the intended controls carry the exact `data-vc-goal` value and unrelated links do not.
+1. In the approved preview or test-mode page, inspect the raw document response for the hosted tag in `<head>` and any version elements. Reload with JavaScript off to check the native fallback. With JavaScript on, confirm that only the intended controls carry the exact `data-vc-goal` value. Check the matches again after navigation or a menu reopen.
 2. In the [Squarespace editor preview](https://version.compare/docs/script#check-setup), turn on **Show versions** in the **Version Compare** toolbar. Use the selector beside the version set to try each wording. Confirm the heading level, accessible name, focus, desktop and mobile layout, and link destination. Check keyboard activation and the normal click action where it is safe to do so. The preview console reports the detected goal as `Version Compare preview: not recorded`. If a link takes you outside the editor, check that the destination is also in test mode before following it. Preview and test mode do not stop forms, bookings, or payments from taking effect.
-3. Edit the fallback in the normal Squarespace editor and check it again. Keep alternate copy in the adapter if you use one. Recheck the selector if you recreate a block or change a link destination. To roll back, remove only the adapter from the field where you added it, or remove the version or goal markup you added at source. Save, reload, and confirm the native fallback and behaviour. Leave unrelated Code Injection and the existing browser script in place.
+3. If you added versions, check that editing the fallback still works as agreed. Recheck the goal selector if you recreate a block or change a link destination. To roll back, remove the goal adapter or the version or goal markup you added. Save, reload, and confirm the native fallback and behaviour. Leave unrelated Code Injection and the existing integration in place.
 
 Remove `data-vc-test` only after the owner explicitly approves launch. Save or publish the change and reload the affected pages. Visits after launch can count in your results.
 

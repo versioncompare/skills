@@ -29,7 +29,9 @@ Use **Site settings** > **Custom code** > **Footer code** only if the same gener
 
 If the control can contain child elements, such as an existing [Link block](https://help.webflow.com/hc/en-us/articles/33961262636819-Link-block), keep the link and change only its label. Add `data-vc` to the label's container. Its direct children can be two [Custom elements](https://help.webflow.com/hc/en-us/articles/33961250668691-Custom-element) tagged `span`, each with `data-vc-version`. Leave the current wording visible and add `hidden` to the alternative. Keep icons outside the label's version set.
 
-In a Collection template or list, bind the two spans to [plain text Collection fields](https://help.webflow.com/hc/en-us/articles/33961390084499-Collection-fields). If you are editing a component, you can bind the labels to content properties. Editors can then change the copy without editing the markup. Keep versions for text visible on load in the initial HTML. If Designer cannot add child elements to a control that appears later, use the [label-only approach](existing-controls.md) where it fits. Do not copy the Webflow control or strip its existing markup.
+In a Collection template or list, bind the two spans to [plain text Collection fields](https://help.webflow.com/hc/en-us/articles/33961390084499-Collection-fields). If you are editing a component, you can bind the labels to content properties. Editors can then change the copy without editing the markup.
+
+Keep both labels in the original HTML. If Designer cannot add the spans, [choose a different control or edit the template](existing-controls.md). Do not use footer code to add labels or copy the control.
 
 ## Check the preview
 

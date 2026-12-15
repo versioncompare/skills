@@ -1,17 +1,17 @@
 # Install on plain HTML and static hosts
 
-Use the [hosted browser script](browser.md) on a site that serves HTML files. No CMS, server key, or hosting plugin is required. Do not add the script to pages served by the Version Compare proxy.
+If the owner chooses the [hosted browser script](browser.md) for a site that serves HTML files, follow these steps. No CMS, server key, or hosting plugin is required. If the site uses the [server proxy](proxy.md), skip the hosted script and use the same version markup.
 
 ## Edit the source
 
 1. Follow [Setup](setup.md) to agree the pages and goal. Edit the source HTML or shared layout. If the site has a build, check its output rather than editing generated files.
-2. Copy `script_html` from `get_site`. Before the first save, put `data-vc-test` on the script. Include it once in the `<head>` of each page in the journey, including the goal page. The example uses a placeholder for the public site ID.
+2. Use `script_html` from `get_site` for the script URL. Before the first save, add `data-vc-test`. Put exactly one literal external script tag as shown in the initial response `<head>` of each page in the journey, including the goal page. Never inject it with JavaScript or a tag manager.
 
 ```html
 <script defer referrerpolicy="no-referrer" data-vc-test src="https://version.compare/embed/YOUR_PUBLIC_SITE_ID/embed.v2.js"></script>
 ```
 
-3. Keep the existing heading level and set ID. Put the alternatives in the initial HTML. Leave one visible without JavaScript.
+3. Keep the existing heading level and set ID. Render each version as an element in the source HTML or layout, even below the fold. Do not add or wrap versions with JavaScript. Leave one visible without JavaScript and hide the others.
 
 ```html
 <h1 data-vc id="signup-headline">
@@ -31,6 +31,8 @@ For an [interaction goal](goals.md), put the configured `data-vc-goal` value on 
 To select each version by hand, use a local copy of the marked HTML **without the hosted script**. Run `version-compare-proxy --development --listen 127.0.0.1:8080 --root ./dist`, replacing `./dist` with that copy's public directory. Open `http://127.0.0.1:8080` and enable **Show versions**. This [local proxy mode](https://version.compare/docs/proxy/local-development) needs no key and records no visits.
 
 ## Check what the host serves
+
+Inspect the raw document response from the preview host. Check for the script in `<head>` and the version elements before any JavaScript runs. Follow [Verify and launch](verify.md) to check the fallback and the journey.
 
 - Netlify: Check the [publish directory](https://docs.netlify.com/build/configure-builds/overview/#set-the-publish-directory) relative to the base directory. Inspect the built HTML on the approved pull request's [Deploy Preview](https://docs.netlify.com/deploy/deploy-types/deploy-previews/).
 - Vercel: Check the project's [Output Directory](https://vercel.com/docs/builds/configure-a-build#output-directory). For plain HTML with the **Other** preset and no build step, the default is `public` if it exists, otherwise the project root. Use an existing project's [Preview deployment](https://vercel.com/docs/deployments/environments#preview-environment-pre-production). A new project's first deployment is production.
