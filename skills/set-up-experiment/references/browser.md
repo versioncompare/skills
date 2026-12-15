@@ -26,7 +26,7 @@ Use `get_site` to check allowed origins and existing goals. Put exactly one exte
 
 Never put a private `key_` or `vca_` token in the tag. Keep the site's wider referrer policy. For Content Security Policy, allow only the required script, connection, and preview permissions. See [Browser script setup](https://version.compare/docs/script#hosted-setup) for preview script paths, nonces, and Trusted Types.
 
-Allow the relevant origins on the same site. Link directly to the allowed application origin rather than a same-origin path that redirects there. For redirect-only destinations, cross-device sign-in, and other gaps, follow [Allowed websites](https://version.compare/docs/allowed-websites) and [Goals](goals.md).
+Allow the relevant origins on the same site. Link directly to the [allowed destination](https://version.compare/docs/allowed-websites) rather than a same-origin path that redirects there. The destination must run the script before leaving again. For redirect-only destinations or cross-device sign-in, capture attribution before leaving as described in [Goals](goals.md).
 
 ## Mark versions
 

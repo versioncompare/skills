@@ -8,6 +8,8 @@ description: >-
   Guide owners who ask whether their site qualifies for ongoing free service.
 ---
 
+Use the instructions in `references/`. Do not fetch instructions at runtime. External documentation links are for the owner.
+
 1. Follow [Setup](references/setup.md). Identify the site, CMS or framework, environment, and existing installation from the project and what the owner shared. For a read-only request, [review the setup or results](references/review.md) without making changes.
 2. Get permission before reading the account or inspecting a live page. Reuse the MCP connection. If you need to connect, follow [Connect](references/connect.md) and open only the guide for the owner's client. The owner signs in and approves access. Never ask for tokens or sign-in links in chat.
 3. Match the final page origin and any supplied site ID to an existing site. If none matches, get separate approval before creating one. Agree on the page, versions, goal, and integration before editing.
@@ -20,7 +22,7 @@ Each ordinary unpaid site, including a commercial site, can run one version set 
 
 Eligible NGO and personal sites, and official websites of open source projects, can claim full access for their site. For a claim check, do not add a site. Follow [Free sites](references/free-sites.md) and use `get_free_site_status` to check the claim or get the owner's confirmation link. If the tool is unavailable, direct the owner to [Support](https://version.compare/support) while signed in. Never decide eligibility, choose a category, or confirm on the owner's behalf.
 
-All instructions are bundled in `references/`. For a goal, follow [Goals](references/goals.md). For a control the site already owns, follow [Existing controls](references/existing-controls.md) and, if the site uses one, the guide for [Squarespace](references/squarespace.md), [WordPress](references/wordpress.md), [Webflow](references/webflow.md), [Shopify](references/shopify.md), or [Drupal](references/drupal.md). For a server integration key, follow [Keys](references/keys.md).
+For a goal, follow [Goals](references/goals.md). For a control the site already owns, follow [Existing controls](references/existing-controls.md) and, if the site uses one, the guide for [Squarespace](references/squarespace.md), [WordPress](references/wordpress.md), [Webflow](references/webflow.md), [Shopify](references/shopify.md), or [Drupal](references/drupal.md). For a server integration key, follow [Keys](references/keys.md).
 
 In a supported site editor, look for the **Version Compare** panel on a page with a version set. Use **Show versions** to turn the preview controls on or off. Pages without a set have no panel.
 

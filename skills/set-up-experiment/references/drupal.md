@@ -48,13 +48,13 @@ In the theme's `js/vc-delivery.js`, use [Drupal behaviours](https://www.drupal.o
 })(Drupal);
 ```
 
-The behaviour checks the context itself and its descendants. It skips marked controls, so this attribute change needs no `once()` call or click listener. If you use a behaviour to build version spans, use `core/once` on the label element to avoid adding them twice.
+The behaviour checks the context itself and its descendants. It skips marked controls, so this attribute change needs no `once()` call or click listener. Use it only to mark goals. Do not load the embed or build version spans in a behaviour.
 
 ## Compare the wording
 
 Keep the fallback in the current node or block field, or in the [menu link title](https://www.drupal.org/docs/user_guide/en/menu-link-from-content.html). Store the alternative in a separate plain-text field. In the template that renders the label, use [the wording recipe](existing-controls.md) inside the same heading or control. For a Twig `link()` call, capture the version spans in a `{% set %}` block and pass that markup as the link text. Put `data-vc` in the link's attributes. Keep the existing Drupal `Url` object and options. Print the text with normal Twig escaping, never `|raw`. Leave icons and other controls outside the version spans.
 
-Render wording visible on load in the initial HTML. Keep field editing with the usual editor role. Have the theme maintainer add the markup and assets rather than widening access to [text formats](https://www.drupal.org/docs/user_guide/en/structure-text-formats.html) such as Full HTML.
+Render every version in Twig so the initial HTML and any replacement fragment contain both labels. Keep field editing with the usual editor role. Have the theme maintainer add the markup and assets rather than widening access to [text formats](https://www.drupal.org/docs/user_guide/en/structure-text-formats.html) such as Full HTML.
 
 ## Preview and publish
 
